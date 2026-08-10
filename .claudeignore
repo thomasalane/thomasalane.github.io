@@ -1,0 +1,15 @@
+# Build output and vendored gems — nothing here is worth reading, and _site is
+# just a copy of everything else after Jekyll has run.
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/
+
+# Lockfiles and logs
+Gemfile.lock
+*.log
+
+# Binary assets: readable only as bytes, and og.png is regenerated rather than edited
+assets/img/
