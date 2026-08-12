@@ -1,8 +1,13 @@
-# Add a new project by appending an entry here — the projects page renders it automatically.
-# The home page shows only the first three.
+# Add a new project by appending an entry here — both the home page and the
+# projects page render it automatically.
+#
+# `created` is the date the project was published, and it decides the order on
+# both pages: newest first. It is required — an entry without it sorts to the
+# bottom. Position in this file no longer matters.
 - name: Crypto Portfolio Manager
   repo: crypto-portfolio-manager
   url: https://github.com/thomasalane/crypto-portfolio-manager
+  created: 2026-08-11
   summary: >-
     A local web app that compares a crypto portfolio against a target allocation
     and calculates what to buy or sell to close the gap. Reads live prices from
@@ -11,9 +16,20 @@
   stack: [Node.js, React, CoinGecko API]
   featured: true
 
+- name: Numerical Methods
+  repo: numerical-methods
+  url: https://github.com/thomasalane/numerical-methods
+  created: 2026-06-25
+  summary: >-
+    Numerical methods coursework — Taylor series, root-finding, linear systems,
+    interpolation, numerical integration, and ODEs, each with worked examples and analysis.
+  stack: [Python, Jupyter, NumPy]
+  featured: true
+
 - name: Menu Extraction Agent
   repo: menu-extraction-agent
   url: https://github.com/thomasalane/menu-extraction-agent
+  created: 2026-05-20
   summary: >-
     A Streamlit app that extracts structured data — items, prices, categories —
     from photos of restaurant menus using Google Gemini. Includes image quality
@@ -24,17 +40,9 @@
 - name: Auto Parts Sales Analysis
   repo: auto-parts-sales-analysis
   url: https://github.com/thomasalane/auto-parts-sales-analysis
+  created: 2025-04-19
   summary: >-
     Data analysis project developed for an academic league, studying sales data
     in the auto parts category — regional trends, top products, and category performance.
   stack: [Python, Pandas, Data viz]
-  featured: true
-
-- name: Numerical Methods
-  repo: numerical-methods
-  url: https://github.com/thomasalane/numerical-methods
-  summary: >-
-    Numerical methods coursework — Taylor series, root-finding, linear systems,
-    interpolation, numerical integration, and ODEs, each with worked examples and analysis.
-  stack: [Python, Jupyter, NumPy]
   featured: true
