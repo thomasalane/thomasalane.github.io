@@ -1,4 +1,16 @@
 # Add a new project by appending an entry here — the projects page renders it automatically.
+# The home page shows only the first three.
+- name: Crypto Portfolio Manager
+  repo: crypto-portfolio-manager
+  url: https://github.com/thomasalane/crypto-portfolio-manager
+  summary: >-
+    A local web app that compares a crypto portfolio against a target allocation
+    and calculates what to buy or sell to close the gap. Reads live prices from
+    CoinGecko, renders the gap as distance rather than a bare number, and plans
+    both new contributions and full rebalances. Switches between USD and BRL.
+  stack: [Node.js, React, CoinGecko API]
+  featured: true
+
 - name: Menu Extraction Agent
   repo: menu-extraction-agent
   url: https://github.com/thomasalane/menu-extraction-agent
