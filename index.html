@@ -51,11 +51,37 @@ layout: default
       <a class="sec-more" href="{{ '/projects/' | relative_url }}">all projects <span class="arw">&rarr;</span></a>
     </div>
 
+    {%- comment -%}
+      Selected work follows real activity: the three repos pushed to most
+      recently, newest first. Push dates come from site.github, which GitHub
+      Pages populates via jekyll-github-metadata.
+
+      Liquid cannot sort one list by a field on another, so each project is
+      encoded as "<pushed_at>~<inverted index>", sorted as text, then walked
+      backwards. The inverted index is what makes ties — and the case where
+      site.github is unavailable and every stamp is identical — fall back to
+      the order the entries appear in _data/projects.yml.
+    {%- endcomment -%}
+    {%- assign keyed = "" -%}
+    {%- for pr in site.data.projects -%}
+      {%- assign meta = site.github.public_repositories | where: "name", pr.repo | first -%}
+      {%- assign stamp = meta.pushed_at | default: "0000-00-00T00:00:00Z" -%}
+      {%- assign inv = 999 | minus: forloop.index0 -%}
+      {%- assign keyed = keyed | append: stamp | append: "~" | append: inv | append: "," -%}
+    {%- endfor -%}
+    {%- assign ordered = keyed | split: "," | sort -%}
+
     <div class="card-grid">
-      {%- for pr in site.data.projects limit: 3 -%}
+      {%- assign shown = 0 -%}
+      {%- for key in ordered reversed -%}
+      {%- if shown < 3 -%}
+      {%- assign inv = key | split: "~" | last -%}
+      {%- assign at = 999 | minus: inv -%}
+      {%- assign pr = site.data.projects[at] -%}
+      {%- assign shown = shown | plus: 1 -%}
       <a class="card tilt reveal" href="{{ pr.url }}" target="_blank" rel="noopener noreferrer" style="--d: {{ forloop.index0 | times: 80 }}ms">
         <span class="card-glow" aria-hidden="true"></span>
-        <div class="card-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</div>
+        <div class="card-num">{{ shown | prepend: '0' | slice: -2, 2 }}</div>
         <h3 class="card-title">{{ pr.name }}</h3>
         <p class="card-desc">{{ pr.summary | truncatewords: 26 }}</p>
         <div class="tags">
@@ -63,6 +89,7 @@ layout: default
         </div>
         <span class="card-arrow">&rarr;</span>
       </a>
+      {%- endif -%}
       {%- endfor -%}
     </div>
   </div>
